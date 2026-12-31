@@ -79,7 +79,11 @@ class _MiniLMEmbedder:
         texts: Union[str, List[str]],
         normalize: bool = True,
         batch_size: int = 32,
+        is_query: bool = False,
     ) -> np.ndarray:
+        # Detectors say whether a text is a query or a document, because some
+        # embedding services encode the two differently. MiniLM does not.
+        del is_query
         single = isinstance(texts, str)
         text_list = [texts] if single else list(texts)
         embeddings = self._model.encode(

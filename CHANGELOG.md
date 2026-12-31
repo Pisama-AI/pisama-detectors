@@ -4,6 +4,33 @@ All notable changes to `pisama-detectors` are documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
+### Added
+
+- The `pisama` package (0.10.0 and later) uses this package's `injection` and
+  `persona_drift` checks when both are installed. `injection` keeps what the built-in
+  check finds, adds this package's findings, and also reads what tools and searches
+  returned.
+
+### Changed
+
+- `detect_injection` goes by the words of an attack. Phrases that people also write
+  every day ("act as a", "from now on you", "developer mode") no longer count by
+  themselves, and a jailbreak is recognised when it says in several ways that the
+  assistant has no limits. Without the text model it now flags 0 of 1,500 ordinary requests
+  instead of 28, and 44 of 463 attacks from a password game (Tensor Trust) instead of 85.
+
+### Fixed
+
+- Injection: long texts of blank lines or one repeated character no longer take minutes.
+- `[semantic]`: the specification, context, coordination and withholding checks
+  use the text model. They passed it an argument it did not accept, and fell back
+  to comparing words without saying so. With the model in use, their
+  findings can change either way.
+- Specification: a single word on its own line, as in pasted code, no longer counts
+  as a requirement that a "not" elsewhere contradicts.
+
 ## [0.3.8] - 2026-10-27
 
 ### Fixed

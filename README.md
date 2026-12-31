@@ -123,6 +123,26 @@ result = detect_hallucination(
 )
 ```
 
+## Use with the `pisama` package
+
+Install this package next to [`pisama`](https://pypi.org/project/pisama/) 0.10.0 or
+later, and `pisama` uses its `injection` and `persona_drift` checks. There is nothing
+to configure, and `pisama detectors` shows where each check comes from.
+
+```bash
+pip install pisama pisama-detectors
+```
+
+`injection` finds what the built-in check finds and more, and it also reads what tools
+and searches returned. On 1,313 public jailbreaks (from garak and PyRIT) it flagged
+962, and the built-in check alone 614. On 463 attacks from a password game (Tensor
+Trust) it was 60 against 52. On 35,216 ordinary requests both flagged the same 10.
+Attacks in a tool's answer that avoid the usual wording are mostly missed.
+
+`persona_drift` stays opt-in, as it is in `pisama`. The other checks stay with the
+built-in ones, because this package's did not do better there. `pisama` itself is
+MIT-licensed. This package is source-available under the Business Source License 1.1.
+
 ## Core Detectors
 
 Framework-agnostic detectors for any LLM agent system.
