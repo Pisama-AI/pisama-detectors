@@ -285,7 +285,9 @@ def _polarity_constraints(text: str) -> list[_PolarityConstraint]:
         )
         actions = _action_terms(subject_text)
         subject = _subject_terms(subject_text, actions, _POLARITY_GENERIC_TERMS)
-        if subject or actions:
+        # A requirement names an action and what it applies to. A lone word, such
+        # as an identifier on its own line of pasted code, says neither.
+        if subject and actions:
             constraints.append(
                 _PolarityConstraint(
                     negative=bool(_NEGATIVE_POLARITY.search(clause)),

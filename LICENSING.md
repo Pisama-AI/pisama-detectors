@@ -42,11 +42,18 @@ be a baseline tier anyone can use without restriction.
 The two packages are commonly confused because they sound related and
 cover the same taxonomy. They are not the same code under two licenses.
 They are two independent implementations that happen to detect the same
-failure modes. This package does not depend on `pisama-core`, and neither
-package's source imports from the other; you can verify this yourself by
-grepping either package's source tree for an import of the other, or by
-checking that `pisama-core` does not appear in this package's dependency
-list in [`pyproject.toml`](pyproject.toml).
+failure modes. Neither package requires the other: `pisama-core` does not
+appear in this package's dependencies in [`pyproject.toml`](pyproject.toml)
+(only in the `dev` extra, for tests), and no code in `pisama-core`
+imports this package.
+
+One file here imports `pisama-core`:
+[`pisama_plugin.py`](src/pisama_detectors/pisama_plugin.py). It lets the
+MIT-licensed `pisama` package use this package's checks when a user has
+chosen to install both. `pisama` finds it through a standard Python entry
+point that any package can offer, so `pisama` and `pisama-core` stay MIT and
+work the same without it. The checks it supplies stay under this package's
+license.
 
 ### Evidence: independent implementations, not shared code
 

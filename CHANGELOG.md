@@ -4,6 +4,22 @@ All notable changes to `pisama-detectors` are documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
+### Added
+
+- The `pisama` package (0.10.0 and later) uses this package's `injection`,
+  `specification`, `workflow` and `persona_drift` checks when both are installed.
+
+### Fixed
+
+- `[semantic]`: the specification, context, coordination and withholding checks
+  use the text model. They passed it an argument it did not accept, and fell back
+  to comparing words without saying so. With the model in use, their
+  findings can change either way.
+- Specification: a single word on its own line, as in pasted code, no longer counts
+  as a requirement that a "not" elsewhere contradicts.
+
 ## [0.3.8] - 2026-10-27
 
 ### Fixed
